@@ -1,0 +1,165 @@
+context,target,literal,sarcasm_irony,indirect_criticism,indirect_request_refusal,source
+Can you help me move this Saturday?,I have a lot of exams this week.,0,0,0,1,own
+Why have you been studying so much lately?,I have a lot of exams this week.,1,0,0,0,own
+The team finished the report before the deadline and fixed every bug.,Nice work.,1,0,0,0,own
+I stayed up all night redoing the part you handed in.,Nice work.,0,1,1,0,own
+Do you want to grab dinner tonight?,I'm kind of tired.,0,0,0,1,own
+You look exhausted. Did you sleep badly?,I'm kind of tired.,1,0,0,0,own
+The train is forty minutes late again.,"Great, just great.",0,1,1,0,own
+I got the internship offer today!,"Great, just great.",1,0,0,0,own
+Could you turn the music down a bit?,Some of us are trying to study.,0,0,1,1,own
+Everyone brought their part except one person.,Some people really care about this project.,0,0,1,0,own
+The window is open and it's freezing in here.,"It's quite cold today, isn't it?",0,0,0,1,own
+Is it okay if I borrow your notes again?,I'm still using them.,0,0,0,1,own
+How was the restaurant?,The food came out after an hour.,0,0,1,0,own
+How was the restaurant?,The food was delicious and the staff were kind.,1,0,0,0,own
+"I forgot to send you the files again, sorry.","No problem, I love doing things at the last minute.",0,1,1,0,own
+Thanks for waiting for me.,Anytime.,1,0,0,0,own
+Did you finish the assignment?,"Yes, I submitted it an hour ago.",1,0,0,0,own
+How did the interview go?,"It went really well, they offered me a second round.",1,0,0,0,own
+Can you send me the slides?,"Sure, I'll email them in a minute.",1,0,0,0,own
+Is the lab open on Sunday?,"No, it only opens on weekdays.",1,0,0,0,own
+I fixed the bug you reported yesterday.,"Thank you so much, that really helps.",1,0,0,0,own
+We moved the meeting to 3 p.m.,"Okay, 3 p.m. works for me.",1,0,0,0,own
+Do you like the new design?,"I love it, the colours are perfect.",1,0,0,0,own
+I cooked dinner for everyone tonight.,"That smells amazing, thank you.",1,0,0,0,own
+The wifi has dropped three times during my presentation.,"Wonderful, this is going perfectly.",0,1,1,0,own
+"You told me the exam was Friday, but it was Thursday.",Thanks a lot for the great advice.,0,1,1,0,own
+He arrived two hours late and didn't apologise.,"Oh, what a punctual person.",0,1,1,0,own
+The shared document got deleted by accident.,"Fantastic, that was a really smart move.",0,1,1,0,own
+"Rain again, and I forgot my umbrella.",I just love Mondays.,0,1,0,0,own
+Our group got the lowest mark in class.,"Great teamwork, everyone.",0,1,1,0,own
+What did you think of the lecture?,I've seen better prepared lectures from first-years.,0,0,1,0,own
+Did you enjoy the hotel?,"The room was clean, I'll give it that.",0,0,1,0,own
+How do you like my cooking?,It's... different.,0,0,1,0,own
+What do you think of my essay?,The introduction was nice.,0,0,1,0,own
+Did the manager listen to your suggestion?,He nodded a lot.,0,0,1,0,own
+How was the group meeting?,It would have been shorter if everyone had come prepared.,0,0,1,0,own
+Are you coming to the study session tomorrow?,My bus doesn't run that early.,0,0,0,1,own
+Can you lend me some money until Friday?,I'm a bit short this month myself.,0,0,0,1,own
+We need someone to present on Monday.,I did the last two presentations.,0,0,0,1,own
+The printer is empty again.,I wonder who used the last of the paper.,0,0,1,1,own
+Do you want to join our team?,I'm already part of two other projects.,0,0,0,1,own
+I can't find a charger anywhere.,"That one on your desk isn't being used, is it?",0,0,0,1,own
+Would you mind covering my shift on Saturday?,Saturday is my only day off this month.,0,0,0,1,own
+Do you want pizza or pasta?,"Fine, pasta works for me.",1,0,0,0,own
+Are you free to call at 5?,"Yes, I'll call you then.",1,0,0,0,own
+"Sorry I'm late, the bus broke down.","No worries, we've only just started.",1,0,0,0,own
+Did the parcel arrive?,"It came this morning, all good.",1,0,0,0,own
+Your code passed all the tests.,"Great, thanks for checking.",1,0,0,0,own
+Can I sit here?,"Of course, go ahead.",1,0,0,0,own
+I made you a coffee.,That's really kind of you.,1,0,0,0,own
+How was the exam?,"Honestly, easier than I expected.",1,0,0,0,own
+You said you'd reply by morning. It's now midnight.,"Wow, so fast, I'm impressed.",0,1,1,0,own
+Third time the lift is out of order this week.,Excellent service as always.,0,1,1,0,own
+He took credit for my entire project in the meeting.,What a team player.,0,1,1,0,own
+It's 6 a.m. and the neighbours started drilling.,Lovely way to wake up.,0,1,0,0,own
+I've explained this three times already.,"Oh sure, because I totally wasn't listening.",0,1,1,0,own
+They cancelled the lecture after we all arrived.,Great planning by the department.,0,1,1,0,own
+What do you think of the new schedule?,I'm sure someone thought it through.,0,0,1,0,own
+Did you like the presentation?,It had a lot of slides.,0,0,1,0,own
+How was your day at the new job?,My manager sent three emails about one typo.,0,0,1,0,own
+Was the movie any good?,I checked my phone a lot.,0,0,1,0,own
+Do you like my new haircut?,It'll grow back.,0,0,1,0,own
+How was the service at the café?,We waited long enough to read the whole menu twice.,0,0,1,0,own
+Any feedback on my code?,"It works. I'd need a map to read it, though.",0,0,1,0,own
+What do you think of the group's plan?,Interesting. Nobody asked the people doing the work.,0,0,1,0,own
+Did he apologise?,"He said sorry, in a way.",0,0,1,0,own
+How was the hostel?,The photos online were very flattering.,0,0,1,0,own
+Did you enjoy the lecture?,The projector was the highlight.,0,0,1,0,own
+You forgot our plans again.,Fine.,0,0,1,0,own
+What did you think of the report?,It's certainly long.,0,0,1,0,own
+Do you want to come to the party on Friday?,I have an early shift on Saturday.,0,0,0,1,own
+Can you review my code tonight?,I'm drowning in assignments right now.,0,0,0,1,own
+Could you cover the introduction in our slides?,I've never been good at introductions.,0,0,0,1,own
+Is anyone sitting here?,My bag's there.,0,0,0,1,own
+It's getting late.,"The bus stop is quite far from here, isn't it?",0,0,0,1,own
+Do you mind if I use your laptop?,It's got all my project files on it.,0,0,0,1,own
+Shall we go out tonight?,I just got comfortable on the sofa.,0,0,0,1,own
+Can you lend me your car this weekend?,I need it to drive my parents on Sunday.,0,0,0,1,own
+We're out of milk.,I'm still in my pyjamas.,0,0,0,1,own
+Can you check my report for typos?,I wish I had a second pair of eyes for this.,0,0,0,1,own
+Want to join my group project?,I'll have to check with my other group first.,0,0,0,1,own
+Are you able to stay late today?,My sister's flight lands at six.,0,0,0,1,own
+It's so noisy in here.,I can't even hear myself think.,0,0,1,1,own
+I got you a seat in the front row.,"Perfect, thank you so much!",1,0,0,0,own
+The results are out and you passed.,"Amazing, I can't believe it!",1,0,0,0,own
+Can you explain the last slide again?,"Sure, let me go through it step by step.",1,0,0,0,own
+"Your mother called, she wants you home early.","Okay, I'll leave right after the lecture.",1,0,0,0,own
+We finally fixed the server issue.,"Brilliant work, well done.",1,0,0,0,own
+Is the library open during the holidays?,"Yes, from nine to four.",1,0,0,0,own
+I'm sorry I forgot your birthday.,"It's okay, don't worry about it.",1,0,0,0,own
+Did the lecturer extend the deadline?,"Yes, by two days.",1,0,0,0,own
+Would you like some tea?,"Yes please, that would be lovely.",1,0,0,0,own
+I finished the whole report last night.,"You're a lifesaver, thank you.",1,0,0,0,own
+The lecturer gave us a 50-page reading list for tomorrow.,"Oh good, I was getting bored.",0,1,1,0,own
+My phone died right when the taxi arrived.,"Perfect timing, really.",0,1,0,0,own
+He told the whole class my secret.,Thanks for keeping it private.,0,1,1,0,own
+The new system logs everyone out every five minutes.,Such a user-friendly design.,0,1,1,0,own
+She replied to my urgent email after three weeks.,"Wow, very prompt.",0,1,1,0,own
+Power cut during the online exam again.,Nothing like a calm exam day.,0,1,1,0,own
+I walked home in the rain because nobody offered a lift.,How thoughtful of everyone.,0,1,1,0,own
+Did you like the canteen food today?,"I've had worse, I suppose.",0,0,1,0,own
+What do you think of my business idea?,It's certainly ambitious.,0,0,1,0,own
+How was the lecturer's feedback on your project?,He spent two minutes on it.,0,0,1,0,own
+How did the team handle the deadline?,"Everyone worked hard, apart from a few people.",0,0,1,0,own
+Do you like the new library layout?,I enjoy finding things by accident.,0,0,1,0,own
+Was the driver good?,"He took the scenic route, apparently.",0,0,1,0,own
+How was the group presentation?,Some of us read directly from the slides.,0,0,1,0,own
+What did you think of my speech?,You spoke for a long time.,0,0,1,0,own
+Did your friend help with the project?,He joined the chat group.,0,0,1,0,own
+How's your new roommate?,She's very independent with my food.,0,0,1,0,own
+Are you happy with the update?,"It's an update, I suppose.",0,0,1,0,own
+Can you come early tomorrow to set up?,My first bus leaves at eight.,0,0,0,1,own
+Could you share your notes for the exam?,I only wrote half of them down.,0,0,0,1,own
+Would you like to walk to the station with me?,I've got a lot to carry.,0,0,0,1,own
+Can you help me carry these boxes?,I'm just about to start my own work.,0,0,0,1,own
+The room is stuffy.,Is the window stuck?,0,0,0,1,own
+Do you want to split the taxi?,I'm going the opposite direction.,0,0,0,1,own
+Can I copy your assignment?,I haven't even finished it myself.,0,0,0,1,own
+Will you speak at the event?,I get really nervous in front of crowds.,0,0,0,1,own
+Could you join the call at 9 p.m.?,That's when I usually go to bed.,0,0,0,1,own
+Do you have a pen?,You always seem to forget yours.,0,0,1,1,own
+Can you take over my lab session?,I have my own report due that day.,0,0,0,1,own
+I'm so hungry.,Isn't it your turn to cook?,0,0,1,1,own
+The bin is overflowing.,I took it out last time.,0,0,1,1,own
+"NIMAL: Did you get my message? ISHARA: Yes, I saw it just now.",Thanks for replying so quickly.,1,0,0,0,own
+My laptop finally got repaired today.,"That's great news, I'm really happy for you.",1,0,0,0,own
+I stayed up to help you finish the slides.,"Thank you, that really means a lot.",1,0,0,0,own
+Is the bus to Matara still running?,"Yes, the last one leaves at eight.",1,0,0,0,own
+Do you need anything from the shop?,"Just some bread, thanks.",1,0,0,0,own
+I'm sorry the meeting ran so long.,"That's alright, it was useful.",1,0,0,0,own
+Our team won the coding contest!,"Congratulations, you deserve it.",1,0,0,0,own
+Can I pay you back tomorrow?,"Sure, no rush at all.",1,0,0,0,own
+I've been waiting at the gate for an hour.,"Take your time, I have nothing else to do.",0,1,1,0,own
+The group leader changed the topic the night before submission.,Brilliant leadership.,0,1,1,0,own
+"SAMANTHA: I'll be there at five. SAMANTHA: Okay, maybe six.","Great, I'll just wait here then.",0,1,1,0,own
+The exam paper had nothing from the syllabus.,"Well, that was a pleasant surprise.",0,1,1,0,own
+I spilled coffee on my keyboard right before the demo.,Today is going so well.,0,1,0,0,own
+My friend left me on read for three days.,"Wow, thanks for the quick reply.",0,1,1,0,own
+They changed the venue again without telling anyone.,Communication at its finest.,0,1,1,0,own
+Another assignment is due the same day as the exam.,What a relaxing week ahead.,0,1,1,0,own
+The shop gave me the wrong item for the second time.,Such great customer care.,0,1,1,0,own
+He said he'd fix it last week.,"Any day now, I'm sure.",0,1,1,0,own
+How did the demo go?,"The projector worked, at least.",0,0,1,0,own
+What do you think of the lecturer's slides?,They look like they're from ten years ago.,0,0,1,0,own
+How was the trip organised?,We found the hotel by ourselves.,0,0,1,0,own
+Is the new teammate any good?,He's very good at attending meetings.,0,0,1,0,own
+How's the new bus schedule?,I now have time to read a book at the stop.,0,0,1,0,own
+What did the supervisor say about your draft?,He said it has potential.,0,0,1,0,own
+Are you happy with the group work?,I'm happy it's nearly finished.,0,0,1,0,own
+Did you like the cake I baked?,It was... very sweet.,0,0,1,0,own
+How's the hostel Wi-Fi?,It works when nobody else is online.,0,0,1,0,own
+What do you think about the exam timetable?,Somebody clearly wanted us to suffer.,0,0,1,0,own
+Are you joining the cleanup this weekend?,I promised my grandmother I'd visit.,0,0,0,1,own
+Can you give me a ride to the station?,My tank is almost empty.,0,0,0,1,own
+Can you lend me ten minutes of your time?,I'm in the middle of something.,0,0,0,1,own
+I can't reach the top shelf.,"You're taller than me, aren't you?",0,0,0,1,own
+It's raining and I left my umbrella at home.,That's a big umbrella you have.,0,0,0,1,own
+Would you be our mentor for the project?,My schedule is packed until March.,0,0,0,1,own
+Do you want the last slice?,I'm trying to watch what I eat.,0,0,0,1,own
+The meeting notes aren't done.,Who was taking minutes today?,0,0,1,1,own
+Could you present on my behalf?,I'd really prefer not to be in front of the lecturer.,0,0,0,1,own
+Can you stay for the cleanup?,My feet are killing me.,0,0,0,1,own
+Would you cook tonight?,I cooked yesterday.,0,0,0,1,own
+Can you cover my class tomorrow?,I'm already booked all day.,0,0,0,1,own

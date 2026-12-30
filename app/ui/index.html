@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HiddenVoice</title>
+<style>
+:root{--bg:#070618;--panel:rgba(18,15,48,.72);--line:rgba(124,92,255,.30);--txt:#ece9ff;--mut:#9d98cc;--green:#22d3a0;--pink:#ff4d8d;--blue:#3b82f6}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;overflow:hidden;color:var(--txt);font-family:'Segoe UI Variable','Segoe UI',system-ui,sans-serif;
+ background:radial-gradient(900px 520px at 88% -8%,rgba(120,70,255,.38),transparent 60%),
+ radial-gradient(700px 520px at 0% 100%,rgba(90,40,200,.28),transparent 60%),var(--bg)}
+svg{display:block}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+*::-webkit-scrollbar{width:8px}
+*::-webkit-scrollbar-thumb{background:rgba(140,110,255,.35);border-radius:8px}
+.emoji{font-family:'Segoe UI Emoji','Apple Color Emoji',sans-serif}
+.app{display:grid;grid-template-columns:232px minmax(0,1fr);height:100vh}
+
+/* sidebar */
+.sidebar{display:flex;flex-direction:column;padding:22px 16px 18px;border-right:1px solid var(--line);
+ background:linear-gradient(180deg,rgba(22,15,62,.92),rgba(8,6,26,.96));min-height:0}
+.logo{display:flex;flex-direction:column;align-items:center;text-align:center}
+.logo svg{filter:drop-shadow(0 0 10px rgba(150,90,255,.9))}
+.brand{font-size:28px;font-weight:700;margin-top:10px}
+.brand b{background:linear-gradient(90deg,#d34bff,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{margin-top:14px;color:var(--mut);font-size:15px;line-height:1.35}
+.nav{margin-top:26px;display:flex;flex-direction:column;gap:6px}
+.nav a{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:14px;color:var(--mut);cursor:pointer;font-size:16px;user-select:none}
+.nav a:hover{background:rgba(124,92,255,.12);color:var(--txt)}
+.nav a.active{color:#fff;background:linear-gradient(90deg,#5a3cf0,#7b4dff);box-shadow:0 0 24px rgba(110,70,255,.5)}
+.spacer{flex:1}
+.orb{align-self:center;width:170px;height:140px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:84px;
+ background:radial-gradient(circle at 50% 45%,rgba(140,90,255,.55),rgba(60,30,150,.15) 60%,transparent 70%);
+ filter:drop-shadow(0 0 22px rgba(140,90,255,.7))}
+.ctxcard{margin:8px 6px 14px;padding:14px;border-radius:18px;border:1px solid var(--line);text-align:center;color:#d9d4ff;font-size:14px;line-height:1.4;background:rgba(20,14,56,.7)}
+.ctxcard i{display:block;margin-top:6px;color:#b79bff;font-style:normal;font-size:22px}
+.ready{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(20,14,56,.7);font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.ready span{margin-left:auto;color:var(--mut)}
+
+/* header */
+.main{display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px;padding:18px 24px 20px;min-width:0;min-height:0}
+.header{position:relative;display:flex;justify-content:space-between;align-items:flex-start;min-height:90px}
+.header h1{margin:0;font-size:42px;font-weight:700}
+.header h1 b{background:linear-gradient(90deg,#9a5cff,#d34bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.header p{margin:6px 0 0;color:#cfcaf3;font-size:16px}
+.wave{position:absolute;left:44%;top:-14px;width:560px;height:130px;pointer-events:none;filter:drop-shadow(0 0 10px rgba(150,90,255,.8))}
+.hright{display:flex;align-items:center;gap:16px;z-index:2}
+.btn{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:rgba(20,14,56,.8);color:var(--txt);font-size:15px;cursor:pointer;font-family:inherit}
+.btn:hover{border-color:#8b5cf6}
+.avatar{display:flex;align-items:center;gap:6px}
+.avatar .c{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;
+ background:linear-gradient(135deg,#5a3cf0,#3a1fb0);border:1px solid #8b5cf6;box-shadow:0 0 16px rgba(120,80,255,.6)}
+
+/* content */
+.content{display:grid;grid-template-columns:minmax(0,1fr) 410px;gap:18px;min-height:0}
+.chatcol{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px;min-height:0}
+.chat{border:1px solid var(--line);border-radius:24px;background:var(--panel);padding:20px 22px;overflow:auto;min-height:0}
+.row{display:flex;gap:12px;margin-bottom:16px;align-items:flex-start}
+.row.user{justify-content:flex-end}
+.av{flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.av.bot{width:52px;height:52px;border:2px solid #7c4dff;box-shadow:0 0 16px rgba(124,77,255,.6);background:rgba(20,14,56,.9)}
+.av.me{width:46px;height:46px;background:linear-gradient(135deg,#7c4dff,#4a2ed8);color:#fff}
+.bubble{border-radius:16px;padding:12px 16px}
+.bubble.me{max-width:72%;background:rgba(70,40,170,.55);border:1px solid rgba(150,120,255,.5);border-bottom-right-radius:5px}
+.bubble.bot{background:rgba(24,19,62,.85);border:1px solid var(--line);border-bottom-left-radius:5px}
+.botcol{flex:1;max-width:80%;min-width:0}
+.t{font-size:16px;line-height:1.45}
+.time{font-size:11px;color:var(--mut);text-align:right;margin-top:4px}
+.likely{display:flex;gap:14px;align-items:center;margin:12px 0 14px;padding:12px 16px;border-radius:12px;border:1px solid #8b5cf6;
+ background:linear-gradient(90deg,rgba(110,70,255,.38),rgba(60,30,140,.35));box-shadow:0 0 18px rgba(124,77,255,.25)}
+.lemoji{font-size:34px}
+.ltitle{font-weight:700;font-size:17px}
+.ltitle span{color:#ff5fd0}
+.lsub{color:#d8d3ff;font-size:14px;margin-top:2px}
+.osec{font-weight:700;margin:6px 0 8px}
+.other{display:flex;align-items:center;gap:12px;padding:8px 12px;margin-bottom:8px;border-radius:12px;border:1px solid var(--line);background:rgba(20,16,50,.8)}
+.oi{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;border:1px solid}
+.ot{flex:1;display:flex;flex-direction:column;min-width:0}
+.ot b{font-size:15px}
+.ot span{font-size:13px;color:var(--mut)}
+.op{width:96px;text-align:right}
+.op em{font-style:normal;font-weight:600;font-size:14px}
+.mini{height:5px;border-radius:5px;background:rgba(255,255,255,.1);margin-top:5px;overflow:hidden}
+.mini i{display:block;height:100%;border-radius:5px}
+.note{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:10px;background:rgba(90,50,200,.25);font-size:13px;color:#e2dcff}
+.note .ic{color:#c4a6ff;width:18px;height:18px}
+.acts{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(20,16,50,.8);color:#d7d2ff;font-size:14px;cursor:pointer;font-family:inherit}
+.pill:hover{border-color:#8b5cf6}
+.pill .ic{width:17px;height:17px}
+
+/* input */
+.inputbar{display:flex;align-items:center;gap:12px;padding:8px;border-radius:30px;border:1px solid var(--line);background:var(--panel)}
+.round{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;border:0;font-family:inherit}
+.round.mic{background:rgba(40,25,110,.8);border:2px solid #8b5cf6;box-shadow:0 0 16px rgba(124,77,255,.6)}
+.round.send{background:linear-gradient(135deg,#7c4dff,#5a3cf0);box-shadow:0 0 18px rgba(110,70,255,.6)}
+.inputbar input{flex:1;background:transparent;border:0;outline:0;color:var(--txt);font-size:16px;font-family:inherit;padding:0 6px}
+.inputbar input::placeholder{color:#7f7aae}
+
+/* right panel */
+.side{display:flex;flex-direction:column;gap:14px;overflow:auto;min-height:0;padding-right:2px}
+.tabs{display:flex;gap:6px;padding:6px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.tab{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 8px;border-radius:13px;border:0;background:transparent;color:var(--mut);font-size:15px;cursor:pointer;font-family:inherit}
+.tab.active{color:#fff;background:linear-gradient(90deg,#5a3cf0,#7b4dff);box-shadow:0 0 18px rgba(110,70,255,.5)}
+.card{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:16px 18px}
+.card h3{margin:0 0 12px;font-size:17px;display:flex;align-items:center;gap:10px}
+.conf{display:flex;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(60,35,150,.8),rgba(14,70,75,.55))}
+.ring{position:relative;width:128px;height:128px;flex:0 0 auto}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:32px}
+.conf h4{margin:0 0 6px;font-size:18px}
+.good{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:600;font-size:14px}
+.conf p{margin:10px 0 0;color:#cfd0ee;font-size:13px;line-height:1.4}
+.bd{margin-bottom:12px}
+.bd .h{display:flex;align-items:center;gap:10px;font-size:14px}
+.bd .h i{width:11px;height:11px;border-radius:50%}
+.bd .h em{margin-left:auto;font-style:normal;font-weight:700}
+.bd .mini{height:6px;margin-top:6px}
+.pie{width:22px;height:22px;border-radius:50%;background:conic-gradient(#ff4d8d 0 62%,#3b82f6 0 85%,#a855f7 0)}
+ul.ins{list-style:none;margin:0;padding:0}
+ul.ins li{display:flex;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.chk{width:20px;height:20px;flex:0 0 auto}
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid rgba(124,92,255,.18);font-size:14px}
+.kv span{color:var(--mut)}
+.chip{display:inline-block;margin:4px 6px 4px 0;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(20,16,50,.8);font-size:14px}
+.hidden{display:none}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:12px 20px;border-radius:14px;background:rgba(40,25,110,.95);border:1px solid #8b5cf6;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.show{opacity:1}
+.round.mic.rec{animation:pulse 1s infinite;background:#d33a6e;border-color:#ff7aa8}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,80,140,.6)}70%{box-shadow:0 0 0 16px rgba(255,80,140,0)}100%{box-shadow:0 0 0 0 rgba(255,80,140,0)}}
+.divider{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:13px;margin:6px 0 18px}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
+.pill.disabled{opacity:.45;pointer-events:none}
+.alts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+</style></head>
+<body>
+<div class="app">
+ <aside class="sidebar">
+  <div class="logo">
+   <svg width="84" height="60" viewBox="0 0 84 60" fill="none"><defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#7c4dff"/><stop offset="1" stop-color="#e254ff"/></linearGradient></defs>
+   <path d="M3 32H18L25 12L35 50L45 8L53 42L60 26L66 32H81" stroke="url(#lg)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   <div class="brand">Hidden<b>Voice</b></div>
+   <div class="tag">Understand<br>What's Unsaid</div>
+  </div>
+  <nav class="nav">
+   <a class="active" data-page="chat"><span id="n-chat"></span>Chat</a>
+   <a data-page="examples"><span id="n-bulb"></span>Examples</a>
+   <a data-page="insights"><span id="n-bars"></span>Insights</a>
+   <a data-page="about"><span id="n-info"></span>About</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="orb emoji">🧠</div>
+  <div class="ctxcard">Context is key...<br>and we understand it.<i>✦</i></div>
+  <div class="ready"><div class="dot"></div>Model Ready<span>v2.0</span></div>
+ </aside>
+
+ <section class="main">
+  <header class="header">
+   <div><h1>Hidden<b>Voice</b></h1><p>A smarter AI that understands the hidden meaning behind your words.</p></div>
+   <svg class="wave" viewBox="0 0 560 130" fill="none"><defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#6d3bff" stop-opacity="0"/><stop offset=".4" stop-color="#8b5cf6"/><stop offset=".75" stop-color="#e254ff"/><stop offset="1" stop-color="#6d3bff" stop-opacity="0"/></linearGradient></defs>
+    <path d="M0 80C60 20 120 120 180 70S300 20 360 70S480 120 560 50" stroke="url(#wg)" stroke-width="3"/>
+    <path d="M0 90C70 40 130 130 200 85S310 35 380 85S490 125 560 70" stroke="url(#wg)" stroke-width="2" opacity=".7"/>
+    <path d="M0 70C50 10 140 110 190 60S320 15 380 60S470 110 560 35" stroke="url(#wg)" stroke-width="1.5" opacity=".5"/></svg>
+   <div class="hright">
+    <button class="btn" id="newchat"><span id="i-refresh"></span>New Chat</button>
+    
+   </div>
+  </header>
+
+  <div class="content">
+   <div class="chatcol">
+    <div class="chat" id="chat"></div>
+    <div class="inputbar">
+     <button class="round mic" id="mic"><span id="i-mic"></span></button>
+     <input id="inp" placeholder="Type your message or speak..." autocomplete="off">
+     <button class="round send" id="send"><span id="i-send"></span></button>
+    </div>
+   </div>
+
+   <aside class="side">
+    <div class="tabs">
+     <button class="tab active" data-tab="analysis"><span id="t-bars"></span>Analysis</button>
+     <button class="tab" data-tab="context"><span id="t-file"></span>Context</button>
+     <button class="tab" data-tab="details"><span id="t-info"></span>Details</button>
+    </div>
+
+    <div id="pane-analysis">
+     <div class="card conf">
+      <div class="ring">
+       <svg viewBox="0 0 120 120" width="128" height="128">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="9"/>
+        <circle id="ringfg" cx="60" cy="60" r="52" fill="none" stroke="#22d3a0" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 326.7" transform="rotate(-90 60 60)" style="filter:drop-shadow(0 0 6px #22d3a0)"/>
+       </svg><b id="ringtxt">0%</b>
+      </div>
+      <div><h4>Confidence Score</h4>
+       <div class="good"><svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22d3a0"/><path d="M7.5 12.5l3 3 6-7" stroke="#052a1f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="conflabel"></span></div>
+       <p id="confdesc"></p></div>
+     </div>
+     <div class="card" style="margin-top:14px"><h3><span class="pie"></span>Meaning Breakdown</h3><div id="bd"></div></div>
+     <div class="card" style="margin-top:14px"><h3><span style="color:#ffc83d;font-size:20px">★</span>Key Insights</h3><ul class="ins" id="ins"></ul></div>
+    </div>
+
+    <div id="pane-context" class="hidden"><div class="card"><h3>Context the model is using</h3><div id="ctxlist"></div></div></div>
+    <div id="pane-details" class="hidden"><div class="card"><h3>Model details</h3><div id="detlist"></div></div></div>
+   </aside>
+  </div>
+ </section>
+</div>
+<div id="toast"></div>
+
+<script>
+const ICONS={
+ chat:'<path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>',
+ bars:'<path d="M5 21V11M12 21V4M19 21v-7"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/>',
+ send:'<path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/>',
+ refresh:'<path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
+ user:'<circle cx="12" cy="8" r="4" fill="currentColor"/><path d="M4 21a8 8 0 0 1 16 0z" fill="currentColor"/>',
+ down:'<path d="M6 9l6 6 6-6"/>'
+};
+const $=s=>document.querySelector(s);
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24">${ICONS[n]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nowTime=()=>new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const WAVE='<svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M2 15H8L11 6L16 24L20 9L23 15H28" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const CHECK='<svg class="chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#22d3a0"/><path d="M7.5 12.5l3 3 6-7" stroke="#052a1f" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+let READY=false, busy=false, listening=false;
+
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+function scrollChat(){const c=$('#chat');c.scrollTop=c.scrollHeight;}
+
+function addUser(text,time){
+ const row=document.createElement('div');row.className='row user';
+ const b=document.createElement('div');b.className='bubble me';
+ const t=document.createElement('div');t.className='t';t.textContent=text;
+ const tm=document.createElement('div');tm.className='time';tm.textContent=time||nowTime();
+ b.append(t,tm);
+ const av=document.createElement('div');av.className='av me';av.innerHTML=ic('user');
+ row.append(b,av);$('#chat').append(row);scrollChat();
+}
+function addBotText(text,time){
+ const row=document.createElement('div');row.className='row';
+ const av=document.createElement('div');av.className='av bot';av.innerHTML=WAVE;
+ const col=document.createElement('div');col.className='botcol';
+ const b=document.createElement('div');b.className='bubble bot';
+ const t=document.createElement('div');t.className='t';t.textContent=text;
+ const tm=document.createElement('div');tm.className='time';tm.textContent=time||nowTime();
+ b.append(t,tm);col.append(b);row.append(av,col);$('#chat').append(row);scrollChat();
+}
+function addThinking(){
+ const row=document.createElement('div');row.className='row';
+ const av=document.createElement('div');av.className='av bot';av.innerHTML=WAVE;
+ const col=document.createElement('div');col.className='botcol';
+ const b=document.createElement('div');b.className='bubble bot';
+ const t=document.createElement('div');t.className='t';t.textContent='Thinking...';t.style.color='#9d98cc';
+ b.append(t);col.append(b);row.append(av,col);$('#chat').append(row);scrollChat();return row;
+}
+function addBotAnalysis(a,time){
+ const row=document.createElement('div');row.className='row';
+ const av=document.createElement('div');av.className='av bot';av.innerHTML=WAVE;
+ const col=document.createElement('div');col.className='botcol';
+ const others=a.others.map(o=>`<div class="other"><div class="oi emoji" style="background:${o.color}22;border-color:${o.color}">${o.emoji}</div>
+  <div class="ot"><b>${esc(o.title)}</b><span>${esc(o.text)}</span></div>
+  <div class="op"><em>${o.pct}%</em><div class="mini"><i style="width:${o.pct}%;background:${o.color}"></i></div></div></div>`).join('');
+ col.innerHTML=`<div class="bubble bot"><div class="t">${esc(a.intro)}</div>
+  <div class="likely"><div class="lemoji emoji">${a.likely.emoji}</div><div><div class="ltitle">Likely Meaning: <span>${esc(a.likely.title)}</span></div><div class="lsub">${esc(a.likely.text)}</div></div></div>
+  <div class="osec">Other Possible Interpretations:</div>${others}
+  <div class="note">${ic('bulb')}<span>${esc(a.note)}</span></div><div class="time">${time||nowTime()}</div></div>
+  <div class="acts"><button class="pill" data-act="explain">${ic('info')}Explain more</button>
+  <button class="pill" data-act="alternatives">${ic('refresh')}Show alternatives</button>
+  <button class="pill" data-act="topic">${ic('chat')}Change topic</button></div>`;
+ row.append(av,col);$('#chat').append(row);scrollChat();
+}
+function addAlternatives(r){
+ const row=document.createElement('div');row.className='row';
+ const av=document.createElement('div');av.className='av bot';av.innerHTML=WAVE;
+ const col=document.createElement('div');col.className='botcol';
+ const pills=r.options.map(o=>`<button class="pill" data-act="choose" data-key="${esc(o.key)}" data-title="${esc(o.title)}">${esc(o.title)} · ${o.pct}%</button>`).join('');
+ col.innerHTML=`<div class="bubble bot"><div class="t">${esc(r.intro)}</div><div class="alts">${pills}</div><div class="time">${nowTime()}</div></div>`;
+ row.append(av,col);$('#chat').append(row);scrollChat();
+}
+function addDivider(text){const d=document.createElement('div');d.className='divider';d.textContent=text;$('#chat').append(d);scrollChat();}
+function renderPanel(a){
+ const C=326.7,col=a.confColor||'#22d3a0';
+ const ring=$('#ringfg');
+ ring.setAttribute('stroke-dasharray',`${C*a.confidence/100} ${C}`);
+ ring.setAttribute('stroke',col);ring.style.filter=`drop-shadow(0 0 6px ${col})`;
+ $('#ringtxt').textContent=a.confidence+'%';
+ const g=document.querySelector('.good');g.style.color=col;
+ const cc=g.querySelector('circle');if(cc)cc.setAttribute('fill',col);
+ $('#conflabel').textContent=a.confidenceLabel;
+ $('#confdesc').textContent=a.confidenceText;
+ $('#bd').innerHTML=a.breakdown.length?a.breakdown.map(r=>`<div class="bd"><div class="h"><i style="background:${r.color}"></i>${esc(r.label)}<em>${r.pct}%</em></div><div class="mini"><i style="width:${r.pct}%;background:${r.color}"></i></div></div>`).join(''):'<div class="chip">No analysis yet</div>';
+ $('#ins').innerHTML=a.insights.map(t=>`<li>${CHECK}<span>${esc(t)}</span></li>`).join('');
+ $('#ctxlist').innerHTML=a.context.length?a.context.map(t=>`<div class="chip">${esc(t)}</div>`).join(''):'<div class="chip">No earlier messages yet</div>';
+ $('#detlist').innerHTML=a.details.map(d=>`<div class="kv"><span>${esc(d[0])}</span><b>${esc(d[1])}</b></div>`).join('');
+}
+const EMPTY={confidence:0,confidenceLabel:"Waiting for a message",confidenceText:"Send a message and I'll show how sure I am.",confColor:"#6b7280",
+ breakdown:[],insights:["I'll show what I notice here after your first message."],context:[],details:[["Models","HiddenVoice v2 + emotion DistilRoBERTa"]]};
+
+function greet(){addBotText("Hi! Tell me something, and I'll try to hear what's behind your words. I'll always tell you when I'm not sure.");}
+function setBadge(state){
+ const r=document.querySelector('.ready');
+ if(state==='ready')r.innerHTML='<div class="dot"></div>Model Ready<span>v2.0</span>';
+ else if(state==='loading')r.innerHTML='<div class="dot" style="background:#fbbf24;box-shadow:0 0 10px #fbbf24"></div>Loading model...<span>wait</span>';
+ else r.innerHTML='<div class="dot" style="background:#ef4444;box-shadow:0 0 10px #ef4444"></div>Model error<span></span>';
+}
+async function waitForModel(){
+ setBadge('loading');
+ $('#inp').disabled=true;$('#inp').placeholder='Loading the model, one moment...';
+ while(true){
+  let s;
+  try{s=await window.pywebview.api.status();}catch(e){s={ready:false,error:String(e)};}
+  if(s.error){setBadge('error');addBotText('I could not load the model: '+s.error);return;}
+  if(s.ready){READY=true;setBadge('ready');$('#inp').disabled=false;$('#inp').placeholder='Type your message or speak...';$('#inp').focus();return;}
+  await new Promise(r=>setTimeout(r,800));
+ }
+}
+
+/* wiring */
+$('#n-chat').innerHTML=ic('chat');$('#n-bulb').innerHTML=ic('bulb');$('#n-bars').innerHTML=ic('bars');$('#n-info').innerHTML=ic('info');
+$('#i-refresh').innerHTML=ic('refresh');
+$('#i-mic').innerHTML=ic('mic');
+$('#i-send').innerHTML=ic('send');
+$('#t-bars').innerHTML=ic('bars');$('#t-file').innerHTML=ic('file');$('#t-info').innerHTML=ic('info');
+
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>{
+ document.querySelectorAll('.nav a').forEach(x=>x.classList.remove('active'));a.classList.add('active');
+ if(a.dataset.page!=='chat')toast('This page is built in a later step.');
+});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+ ['analysis','context','details'].forEach(n=>$('#pane-'+n).classList.toggle('hidden',n!==b.dataset.tab));
+});
+
+$('#chat').addEventListener('click',async e=>{
+ const p=e.target.closest('.pill');
+ if(!p||p.classList.contains('disabled')||!READY)return;
+ const act=p.dataset.act;
+ try{
+  if(act==='explain'){
+   addBotText(await window.pywebview.api.explain());
+  }else if(act==='alternatives'){
+   const r=await window.pywebview.api.alternatives();
+   if(r.error)addBotText(r.error);else addAlternatives(r);
+  }else if(act==='topic'){
+   const t=await window.pywebview.api.change_topic();
+   addDivider('New topic');renderPanel(EMPTY);addBotText(t);
+  }else if(act==='choose'){
+   p.parentElement.querySelectorAll('.pill').forEach(x=>x.classList.add('disabled'));
+   addUser('I meant: '+p.dataset.title);
+   addBotText(await window.pywebview.api.choose(p.dataset.key));
+  }
+ }catch(err){addBotText('Sorry, something went wrong: '+err);}
+});
+
+async function onSend(){
+ if(busy||!READY)return;
+ const inp=$('#inp');const text=inp.value.trim();if(!text)return;
+ inp.value='';busy=true;addUser(text);
+ const th=addThinking();
+ let a;
+ try{a=await window.pywebview.api.analyze(text);}catch(e){a={error:String(e)};}
+ th.remove();
+ if(a.error){addBotText('Sorry, something went wrong: '+a.error);}
+ else{
+  renderPanel(a);
+  if(a.showCard){addBotAnalysis(a);setTimeout(()=>addBotText(a.reply),350);}
+  else addBotText(a.reply);
+ }
+ busy=false;inp.focus();
+}
+$('#send').onclick=onSend;
+$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter')onSend();});
+
+$('#mic').onclick=async()=>{
+ if(busy||!READY||listening)return;
+ listening=true;busy=true;
+ const m=$('#mic');m.classList.add('rec');
+ $('#inp').placeholder='Listening... speak after the beep';
+ toast('Get ready, then speak after the beep');
+ let r;
+ try{r=await window.pywebview.api.listen();}catch(e){r={error:String(e)};}
+ m.classList.remove('rec');listening=false;busy=false;
+ $('#inp').placeholder='Type your message or speak...';
+ if(r.error){addBotText('I could not use the microphone: '+r.error);return;}
+ if(!r.text){addBotText("I didn't hear anything. Try again and speak right after the beep.");return;}
+ $('#inp').value=r.text;onSend();
+};
+
+$('#newchat').onclick=async()=>{
+ if(busy)return;
+ try{await window.pywebview.api.reset();}catch(e){}
+ $('#chat').innerHTML='';greet();renderPanel(EMPTY);
+};
+
+function init(){greet();renderPanel(EMPTY);waitForModel();}
+if(window.pywebview&&window.pywebview.api)init();
+else window.addEventListener('pywebviewready',init);
+</script>
+<style>
+.content,.page{grid-row:2}
+.page{display:none;overflow:auto;min-height:0;padding:4px 6px 24px}
+.page h2{margin:0 0 6px;font-size:28px}
+.page .sub{color:var(--mut);margin:0 0 18px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.ex{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px;display:flex;flex-direction:column;gap:10px}
+.ex h4{margin:0;font-size:18px}
+.ex p{margin:0;color:#cfcaf3;font-size:14px;line-height:1.45}
+.ex .msgs{display:flex;flex-direction:column;gap:6px}
+.ex .msgs div{padding:8px 12px;border-radius:12px;background:rgba(70,40,170,.45);border:1px solid rgba(150,120,255,.35);font-size:14px}
+.ex button{margin-top:auto;align-self:flex-start}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.stat{border:1px solid var(--line);border-radius:20px;background:var(--panel);padding:18px}
+.stat b{display:block;font-size:30px;margin-top:6px}
+.stat span{color:var(--mut);font-size:14px}
+.tl{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(20,16,50,.8);margin-bottom:8px;font-size:14px}
+.tl .e{font-size:22px}
+.tl .m{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl em{font-style:normal;color:var(--mut)}
+.about .card{margin-bottom:14px}
+.about p,.about li{color:#d6d1ff;font-size:15px;line-height:1.55}
+.about ul,.about ol{margin:6px 0 0;padding-left:22px}
+</style>
+<script>
+const SESSION=[];
+const KIND_NAME={sarcasm_criticism:"Sarcasm / Frustration",sarcasm:"Sarcasm",criticism:"Frustration / Indirect Criticism",request:"Hidden Request or Refusal",literal:"Genuine",uncertain:"Not sure yet"};
+const KIND_COLOR={sarcasm_criticism:"#ff4d8d",sarcasm:"#ec4899",criticism:"#fb7185",request:"#22d3ee",literal:"#3b82f6",uncertain:"#8b93c9"};
+const EXAMPLES=[
+ {t:"Same sentence, different meaning (frustration)",d:"Watch how the earlier messages change how the last sentence is read.",m:["My laptop crashed again and I lost all my work.","And now you sent me another broken file.","That's exactly what I needed."]},
+ {t:"Same sentence, different meaning (good news)",d:"The identical last sentence, after happy news.",m:["I've been looking for a good laptop for university. This one has everything I need.","That's exactly what I needed."]},
+ {t:"No context at all",d:"The same sentence alone. HiddenVoice should be honest if it can't tell.",m:["That's exactly what I needed."]},
+ {t:"\"It's fine\"",d:"A classic sentence that can mean very different things.",m:["I've been working all day, and nobody even helped me.","It's fine. I will do everything myself, as usual."]},
+ {t:"A polite no",d:"A reason given instead of a direct answer.",m:["Do you want to join the study group tonight?","My bus leaves really early tomorrow."]},
+ {t:"Good news",d:"A happy message gets a happy, curious reply.",m:["I passed my driving test today!"]}
+];
+
+['examples','insights','about'].forEach(n=>{const d=document.createElement('div');d.className='page'+(n==='about'?' about':'');d.id='page-'+n;document.querySelector('.main').append(d);});
+
+const _renderPanel=renderPanel;
+renderPanel=function(a){
+ _renderPanel(a);
+ if(a&&a.kind&&a.extra){SESSION.push({e:a.likely.emoji,t:a.extra.q,kind:a.kind,title:a.likely.title,c:a.confidence});}
+};
+
+function showPage(p){
+ document.querySelectorAll('.nav a').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+ document.querySelector('.content').style.display=(p==='chat')?'':'none';
+ ['examples','insights','about'].forEach(n=>{$('#page-'+n).style.display=(n===p)?'block':'none';});
+ if(p==='insights')renderInsights();
+}
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=()=>showPage(a.dataset.page));
+$('#newchat').addEventListener('click',()=>{if(!busy){SESSION.length=0;showPage('chat');}});
+
+function renderExamples(){
+ $('#page-examples').innerHTML='<h2>Examples</h2><p class="sub">Tap "Try it" to run a ready-made conversation through the real model. What you see is the model\'s actual output, and it can be wrong.</p><div class="grid3">'+
+ EXAMPLES.map((x,i)=>`<div class="ex"><h4>${esc(x.t)}</h4><p>${esc(x.d)}</p><div class="msgs">${x.m.map(m=>`<div>${esc(m)}</div>`).join('')}</div><button class="btn" onclick="runExample(${i})">Try it</button></div>`).join('')+'</div>';
+}
+async function runExample(i){
+ if(busy||!READY){toast('Please wait a moment.');return;}
+ showPage('chat');
+ try{await window.pywebview.api.reset();}catch(e){}
+ $('#chat').innerHTML='';greet();renderPanel(EMPTY);SESSION.length=0;
+ for(const m of EXAMPLES[i].m){
+  $('#inp').value=m;
+  await onSend();
+  await new Promise(r=>setTimeout(r,900));
+ }
+}
+
+function renderInsights(){
+ const n=SESSION.length;
+ let h='<h2>Insights</h2><p class="sub">A summary of this conversation. It resets when you press New Chat.</p>';
+ if(!n){h+='<div class="card"><p>No messages analysed yet. Go to Chat or Examples and send a message.</p></div>';$('#page-insights').innerHTML=h;return;}
+ const avg=Math.round(SESSION.reduce((s,x)=>s+x.c,0)/n);
+ const counts={};SESSION.forEach(x=>counts[x.kind]=(counts[x.kind]||0)+1);
+ const top=Object.keys(counts).sort((a,b)=>counts[b]-counts[a])[0];
+ h+=`<div class="stats"><div class="stat"><span>Messages analysed</span><b>${n}</b></div><div class="stat"><span>Average confidence</span><b>${avg}%</b></div><div class="stat"><span>Most common reading</span><b style="font-size:20px">${esc(KIND_NAME[top])}</b></div></div>`;
+ h+='<div class="card" style="margin-bottom:16px"><h3>Readings in this conversation</h3>'+Object.keys(counts).map(k=>`<div class="bd"><div class="h"><i style="background:${KIND_COLOR[k]}"></i>${esc(KIND_NAME[k])}<em>${counts[k]}</em></div><div class="mini"><i style="width:${100*counts[k]/n}%;background:${KIND_COLOR[k]}"></i></div></div>`).join('')+'</div>';
+ h+='<div class="card"><h3>Timeline</h3>'+SESSION.map(x=>`<div class="tl"><span class="e emoji">${x.e}</span><div class="m">${esc(x.t)}</div><em>${esc(x.title)} · ${x.c}%</em></div>`).join('')+'</div>';
+ $('#page-insights').innerHTML=h;
+}
+
+function renderAbout(){
+ $('#page-about').innerHTML=`<h2>About HiddenVoice</h2><p class="sub">Understand what's unsaid.</p>
+ <div class="card"><h3>What it does</h3><p>People don't always say exactly what they mean. They use sarcasm, hints and polite refusals. HiddenVoice reads a message together with the earlier conversation, suggests what it might really mean, and replies in a way that continues the conversation. It always shows how sure it is, and says so when it isn't sure.</p></div>
+ <div class="card"><h3>How it works</h3><ol><li><b>Listen.</b> You type, or speak (Whisper turns your voice into text).</li><li><b>Understand.</b> HiddenVoice reads your message with your last two messages. A second model reads the feeling in the words.</li><li><b>Respond.</b> The reply uses the interpretation, is worded with a hedge ("might", "may"), and asks a follow-up question.</li></ol></div>
+ <div class="card"><h3>What it can notice</h3><ul><li>Genuine: you mean it as you say it</li><li>Sarcasm or irony</li><li>Indirect criticism or frustration</li><li>A hidden request or a polite refusal</li><li>"Not sure yet": when the evidence isn't clear</li></ul></div>
+ <div class="card"><h3>How well does it work?</h3><p>On a held-out test of 429 sentences, version 2 scored a macro F1 of 0.76, against 0.55 for version 1 under the same strict rules. On 24 brand-new tricky sentences it got 20 right (83%), against 15 for version 1. These tests are small, so treat the numbers as a guide, not a guarantee.</p></div>
+ <div class="card"><h3>Built with</h3><ul><li>HiddenVoice v2: a fine-tuned RoBERTa-base model trained on MUStARD (Castro et al., 2019), a sample of SARC (Khodak et al., 2018) and hand-written examples</li><li>Feeling model: j-hartmann/emotion-english-distilroberta-base</li><li>Speech to text: Whisper base.en, through faster-whisper</li></ul></div>
+ <div class="card"><h3>Limits and privacy</h3><ul><li>English only. It reads words, not tone of voice.</li><li>It learned patterns from examples. It can be wrong, so please correct it.</li><li>Everything runs on this laptop. Your messages are not sent anywhere.</li><li>This is a student project, not a tool for judging real people.</li></ul></div>
+ <p style="color:#9d98cc;font-size:14px">A student project by Chamodya Shakunthala.</p>`;
+}
+renderExamples();renderAbout();
+</script>
+</body></html>
